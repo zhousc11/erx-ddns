@@ -70,6 +70,54 @@ The production binary checks the public address on every run, skips DNSPod
 when the address is unchanged, and forces a refresh every 24 hours. Successful
 state is stored in `/config/dnspod-ddns/last`.
 
+## Status checks
+
+Production state is stored under `/config/dnspod-ddns/`. The generic build uses
+`last`, while record-specific builds may use a name ending in `.last`.
+
+List the available state files:
+
+```sh
+sudo ls -la /config/dnspod-ddns/
+sudo ls -l /config/dnspod-ddns/*.last 2>/dev/null || true
+```
+
+Read the generic state file or a record-specific state file:
+
+```sh
+sudo cat /config/dnspod-ddns/last
+sudo cat /config/dnspod-ddns/*.last 2>/dev/null || true
+```
+
+Each state record contains the Unix timestamp of the last successful DNSPod
+update followed by the IPv6 address:
+
+```text
+TIMESTAMP IPV6_ADDRESS
+```
+
+Run an immediate verbose check and inspect its exit status:
+
+```sh
+sudo ~/ddns/dnspod-ddns-run.sh --verbose
+echo $?
+```
+
+Exit status `0` means the check succeeded or the cached address was still
+current. A non-zero status means address detection, signing, or the DNSPod
+request failed. Verify the scheduler and cron service with:
+
+```sh
+show configuration commands | grep dnspod-ddns
+systemctl is-active cron
+```
+
+Finally, verify the published record from another machine:
+
+```sh
+dig +short AAAA YOUR_HOSTNAME
+```
+
 ## Deployment
 
 Replace `USER` and `ERX_ADDRESS` with local values:
