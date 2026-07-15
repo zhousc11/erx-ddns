@@ -1,0 +1,6 @@
+# Copy this file to config/config.mk and replace every value locally.
+DDNS_DOMAIN = replace-me
+DDNS_SUBDOMAIN = replace-me
+DDNS_RECORD_LINE = replace-me
+DDNS_RECORD_ID = 0
+DDNS_IP_CHECK_URL = replace-me

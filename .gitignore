@@ -1,0 +1,8 @@
+.DS_Store
+build/
+dist/
+credential
+config/config.mk
+*.pre-fix
+core
+core.*
